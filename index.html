@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KashmirAura - A Cinematic Journey</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            900: '#0a0f18',
+                            800: '#111827',
+                            700: '#1f2937'
+                        },
+                        charcoal: '#121212',
+                        accent: '#06b6d4',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-navy-900 text-gray-200 font-sans antialiased selection:bg-accent selection:text-white">
+
+    <!-- 1. Navigation -->
+    <nav x-data="{ mobileMenuOpen: false }" class="fixed w-full z-50 nav-blur border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-serif text-white tracking-widest uppercase">Kashmir<span class="text-accent">Aura</span></a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-12">
+                        <a href="#destinations" class="text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors duration-300">Destinations</a>
+                        <a href="#about" class="text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors duration-300">About</a>
+                        <a href="#food" class="text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors duration-300">Cuisine</a>
+                        <a href="#gallery" class="text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors duration-300">Gallery</a>
+                        <a href="#contact" class="text-sm tracking-widest uppercase text-accent hover:text-white transition-colors duration-300">Contact</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <!-- Mobile menu button -->
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" x-show="!mobileMenuOpen" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="h-6 w-6" x-show="mobileMenuOpen" style="display: none;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu, show/hide based on menu state. -->
+        <div x-show="mobileMenuOpen" class="md:hidden nav-blur border-t border-white/5" id="mobile-menu"
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-2">
+            <div class="px-2 pt-2 pb-6 space-y-1 sm:px-3 text-center">
+                <a href="#destinations" @click="mobileMenuOpen = false" class="block px-3 py-4 text-base font-medium tracking-widest uppercase text-gray-300 hover:text-white">Destinations</a>
+                <a href="#about" @click="mobileMenuOpen = false" class="block px-3 py-4 text-base font-medium tracking-widest uppercase text-gray-300 hover:text-white">About</a>
+                <a href="#food" @click="mobileMenuOpen = false" class="block px-3 py-4 text-base font-medium tracking-widest uppercase text-gray-300 hover:text-white">Cuisine</a>
+                <a href="#gallery" @click="mobileMenuOpen = false" class="block px-3 py-4 text-base font-medium tracking-widest uppercase text-gray-300 hover:text-white">Gallery</a>
+                <a href="#contact" @click="mobileMenuOpen = false" class="block px-3 py-4 text-base font-medium tracking-widest uppercase text-accent hover:text-white">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Kashmir Landscape" class="w-full h-full object-cover object-center scale-105 animate-[pulse_20s_ease-in-out_infinite_alternate]" />
+                <div class="absolute inset-0 cinematic-overlay"></div>
+            </div>
+
+            <div class="relative z-10 text-center px-4 max-w-4xl mx-auto" data-aos="fade-up" data-aos-duration="1500">
+                <p class="text-accent uppercase tracking-[0.3em] text-sm mb-6 font-medium">Paradise on Earth</p>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif text-white mb-8 leading-tight">The Crown of <br><span class="italic font-light">Himalayas</span></h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto font-light leading-relaxed mb-12">Experience the cinematic beauty of a land where poetry breathes through pine forests and ancient snow peaks.</p>
+                <a href="#destinations" class="inline-block border border-white/30 text-white px-10 py-4 uppercase tracking-widest text-sm hover:bg-white hover:text-navy-900 transition-all duration-500">Discover</a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center opacity-70 animate-bounce">
+                <span class="text-xs tracking-widest uppercase mb-2 text-white/50">Scroll</span>
+                <div class="w-px h-12 bg-gradient-to-b from-white/50 to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- 3. Destinations -->
+        <section id="destinations" class="py-32 bg-navy-900 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-24 md:flex justify-between items-end" data-aos="fade-up">
+                    <div class="max-w-2xl">
+                        <h2 class="text-4xl md:text-6xl font-serif text-white mb-6">Wander the <br><span class="italic text-gray-400">Untamed Beauty</span></h2>
+                        <p class="text-gray-400 font-light text-lg leading-relaxed">From the frozen lakes of Gulmarg to the whispered secrets of Lolab Valley, discover landscapes that defy imagination.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+                    <!-- Destination 1: Gulmarg -->
+                    <div class="group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                        <div class="img-zoom-container h-[400px] md:h-[500px] w-full relative mb-6 border-cinematic">
+                            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gulmarg" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2 editorial-text">Gulmarg</h3>
+                        <p class="text-gray-400 font-light text-sm">Meadow of Flowers</p>
+                    </div>
+
+                    <!-- Destination 2: Pahalgam (Staggered) -->
+                    <div class="group cursor-pointer md:mt-24" data-aos="fade-up" data-aos-delay="200">
+                        <div class="img-zoom-container h-[400px] md:h-[500px] w-full relative mb-6 border-cinematic">
+                            <img src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pahalgam" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2 editorial-text">Pahalgam</h3>
+                        <p class="text-gray-400 font-light text-sm">Valley of Shepherds</p>
+                    </div>
+
+                    <!-- Destination 3: Dal Lake -->
+                    <div class="group cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+                        <div class="img-zoom-container h-[400px] md:h-[500px] w-full relative mb-6 border-cinematic">
+                            <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dal Lake" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2 editorial-text">Dal Lake</h3>
+                        <p class="text-gray-400 font-light text-sm">Jewel of Srinagar</p>
+                    </div>
+
+                    <!-- Destination 4: Sonamarg -->
+                    <div class="group cursor-pointer md:mt-12 lg:mt-0" data-aos="fade-up" data-aos-delay="100">
+                        <div class="img-zoom-container h-[400px] md:h-[500px] w-full relative mb-6 border-cinematic">
+                            <img src="https://images.unsplash.com/photo-1643906231908-7da85b3b55a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sonamarg" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2 editorial-text">Sonamarg</h3>
+                        <p class="text-gray-400 font-light text-sm">Meadow of Gold</p>
+                    </div>
+
+                    <!-- Destination 5: Gurez Valley (Staggered) -->
+                    <div class="group cursor-pointer md:mt-36 lg:mt-24" data-aos="fade-up" data-aos-delay="200">
+                        <div class="img-zoom-container h-[400px] md:h-[500px] w-full relative mb-6 border-cinematic">
+                            <img src="https://images.unsplash.com/photo-1582298681283-7d2d3a37ba51?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gurez Valley" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2 editorial-text">Gurez Valley</h3>
+                        <p class="text-gray-400 font-light text-sm">The Hidden Paradise</p>
+                    </div>
+
+                    <!-- Destination 6: Lolab Valley -->
+                    <div class="group cursor-pointer lg:mt-12" data-aos="fade-up" data-aos-delay="300">
+                        <div class="img-zoom-container h-[400px] md:h-[500px] w-full relative mb-6 border-cinematic">
+                            <img src="https://images.unsplash.com/photo-1614531341773-3bff8b7cb3fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lolab Valley" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        </div>
+                        <h3 class="text-2xl font-serif text-white mb-2 editorial-text">Lolab Valley</h3>
+                        <p class="text-gray-400 font-light text-sm">Land of Love and Beauty</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. About Split Layout -->
+        <section id="about" class="py-32 bg-charcoal relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Row 1: Image Left, Text Right -->
+                <div class="flex flex-col lg:flex-row items-center gap-16 mb-32">
+                    <div class="w-full lg:w-1/2" data-aos="fade-right">
+                        <div class="relative w-full aspect-[4/5] img-zoom-container border-cinematic shadow-cinematic">
+                            <img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Kashmiri Culture" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-navy-900/10"></div>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 lg:pl-12" data-aos="fade-left">
+                        <span class="text-accent uppercase tracking-widest text-sm mb-4 block">Soul of the Valley</span>
+                        <h2 class="text-4xl md:text-5xl font-serif text-white mb-8 leading-tight">Where Time <br><span class="italic text-gray-400">Stands Still</span></h2>
+                        <div class="space-y-6 text-gray-400 font-light text-lg leading-relaxed">
+                            <p>To walk through Kashmir is to walk through a living painting. The air is crisp, carrying the scent of pine and burning chinar leaves. Here, nature's grandeur humbles the soul.</p>
+                            <p>Centuries of rich history echo through the narrow alleys of Srinagar, where artisans weave magic into carpets and carve poetry into walnut wood.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Text Left, Image Right -->
+                <div class="flex flex-col-reverse lg:flex-row items-center gap-16">
+                    <div class="w-full lg:w-1/2 lg:pr-12" data-aos="fade-right">
+                        <span class="text-accent uppercase tracking-widest text-sm mb-4 block">The Warmth</span>
+                        <h2 class="text-4xl md:text-5xl font-serif text-white mb-8 leading-tight">Hospitality Beyond <br><span class="italic text-gray-400">Borders</span></h2>
+                        <div class="space-y-6 text-gray-400 font-light text-lg leading-relaxed">
+                            <p>Beyond the dramatic landscapes lies the true treasure of Kashmir: its people. A cup of Kahwa offered with a genuine smile, opening doors to homes and hearts.</p>
+                            <p>It is a place that doesn't just invite you to visit, but to belong. Every interaction is infused with 'Kashmiriyat' — the spirit of harmony and profound warmth.</p>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2" data-aos="fade-left">
+                        <div class="relative w-full aspect-[4/5] img-zoom-container border-cinematic shadow-cinematic">
+                            <img src="https://images.unsplash.com/photo-1566837945700-3005d5277189?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Kashmiri Local" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-navy-900/10"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Food Showcase -->
+        <section id="food" class="py-32 bg-navy-900 relative">
+            <!-- Background element -->
+            <div class="absolute top-0 right-0 w-1/3 h-full bg-charcoal/50 z-0 hidden lg:block"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-20" data-aos="fade-up">
+                    <span class="text-accent uppercase tracking-widest text-sm mb-4 block">Culinary Heritage</span>
+                    <h2 class="text-4xl md:text-6xl font-serif text-white mb-6">A Feast for the <br><span class="italic text-gray-400">Senses</span></h2>
+                    <p class="text-gray-400 font-light text-lg">Kashmiri cuisine is a royal affair, steeped in tradition and slow-cooked to perfection with aromatic spices.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Food 1: Wazwan -->
+                    <div class="group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="aspect-square img-zoom-container border-cinematic mb-6">
+                            <img src="https://images.unsplash.com/photo-1631452180519-c014fe946cea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Wazwan" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-serif text-white mb-2">Wazwan</h4>
+                        <p class="text-sm text-gray-400 font-light">The ultimate 36-course royal banquet, a masterpiece of Kashmiri culinary art.</p>
+                    </div>
+
+                    <!-- Food 2: Rogan Josh -->
+                    <div class="group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="aspect-square img-zoom-container border-cinematic mb-6">
+                            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rogan Josh" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-serif text-white mb-2">Rogan Josh</h4>
+                        <p class="text-sm text-gray-400 font-light">Signature lamb dish cooked in a fiery red, deeply flavored aromatic gravy.</p>
+                    </div>
+
+                    <!-- Food 3: Kahwa -->
+                    <div class="group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="aspect-square img-zoom-container border-cinematic mb-6">
+                            <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kahwa" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-serif text-white mb-2">Kahwa</h4>
+                        <p class="text-sm text-gray-400 font-light">Traditional green tea infused with saffron, cardamom, and crushed almonds.</p>
+                    </div>
+
+                    <!-- Food 4: Gushtaba -->
+                    <div class="group" data-aos="fade-up" data-aos-delay="400">
+                        <div class="aspect-square img-zoom-container border-cinematic mb-6">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gushtaba" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-serif text-white mb-2">Gushtaba</h4>
+                        <p class="text-sm text-gray-400 font-light">Velvety meatball curry cooked in a rich, complex yogurt gravy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Swiper.js Cinematic Gallery -->
+        <section id="gallery" class="py-24 bg-charcoal overflow-hidden">
+            <div class="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 mb-12" data-aos="fade-right">
+                <h2 class="text-3xl md:text-5xl font-serif text-white">Visual <span class="italic text-gray-400">Poetry</span></h2>
+            </div>
+
+            <div class="swiper cinematicSwiper w-full h-[60vh] md:h-[80vh]" data-aos="fade-in" data-aos-duration="1500">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide relative">
+                        <img src="https://images.unsplash.com/photo-1582046830571-001d9f8c6ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" class="w-full h-full object-cover" alt="Gallery 1">
+                        <div class="absolute inset-0 bg-navy-900/40"></div>
+                    </div>
+                    <div class="swiper-slide relative">
+                        <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" class="w-full h-full object-cover" alt="Gallery 2">
+                        <div class="absolute inset-0 bg-navy-900/40"></div>
+                    </div>
+                    <div class="swiper-slide relative">
+                        <img src="https://images.unsplash.com/photo-1596484552993-2705118745d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" class="w-full h-full object-cover" alt="Gallery 3">
+                        <div class="absolute inset-0 bg-navy-900/40"></div>
+                    </div>
+                    <div class="swiper-slide relative">
+                        <img src="https://images.unsplash.com/photo-1610444391629-db7b3f9ff36c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" class="w-full h-full object-cover" alt="Gallery 4">
+                        <div class="absolute inset-0 bg-navy-900/40"></div>
+                    </div>
+                </div>
+                <!-- Add Pagination -->
+                <div class="swiper-pagination mb-4"></div>
+                <!-- Add Navigation -->
+                <div class="swiper-button-prev ml-4 md:ml-12"></div>
+                <div class="swiper-button-next mr-4 md:mr-12"></div>
+            </div>
+        </section>
+
+        <!-- 7. Minimal Contact Form -->
+        <section id="contact" class="py-32 bg-navy-900">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <span class="text-accent uppercase tracking-widest text-sm mb-4 block">Begin Your Journey</span>
+                    <h2 class="text-4xl md:text-5xl font-serif text-white mb-6">Write Your Own <br><span class="italic text-gray-400">Story</span></h2>
+                </div>
+
+                <form action="https://formspree.io/f/xvgopekl" method="POST" class="space-y-8" data-aos="fade-up" data-aos-delay="200">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label for="name" class="block text-sm font-light text-gray-400 mb-2 tracking-wide uppercase">Name</label>
+                            <input type="text" name="name" id="name" required class="w-full form-input py-4 px-4 border-b border-transparent">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-light text-gray-400 mb-2 tracking-wide uppercase">Email</label>
+                            <input type="email" name="email" id="email" required class="w-full form-input py-4 px-4 border-b border-transparent">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-light text-gray-400 mb-2 tracking-wide uppercase">Message</label>
+                        <textarea name="message" id="message" rows="4" required class="w-full form-input py-4 px-4 border-b border-transparent resize-none"></textarea>
+                    </div>
+                    <div class="text-center pt-4">
+                        <button type="submit" class="inline-block border border-white/30 text-white px-12 py-4 uppercase tracking-widest text-sm hover:bg-white hover:text-navy-900 transition-all duration-500 w-full md:w-auto">
+                            Send Inquiry
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Premium Footer -->
+    <footer class="bg-charcoal py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <a href="#" class="text-2xl font-serif text-white tracking-widest uppercase block mb-2">Kashmir<span class="text-accent">Aura</span></a>
+                <p class="text-gray-500 font-light text-sm">© 2024 KashmirAura. A Cinematic Journey.</p>
+            </div>
+
+            <div class="flex space-x-8">
+                <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
+                    <span class="sr-only">Instagram</span>
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
+                    <span class="sr-only">Twitter</span>
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+                    </svg>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
+                    <span class="sr-only">Vimeo</span>
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M22.467 7.318c-.027 3.324-2.42 7.784-7.18 13.38-4.908 5.753-8.835 8.63-11.782 8.63-1.636 0-3.033-1.472-4.19-4.415L-.016 11.1C-.686 8.547.24 7.27 2.072 7.27c1.375 0 3.018.825 4.93 2.474l1.375-2.27c2.316-2.112 4.54-3.167 6.67-3.167 2.38 0 3.86 1.002 4.42 3.01zm-3.518 1.458c-.14-1.393-.97-2.09-2.492-2.09-1.328 0-2.88.756-4.656 2.27l1.457 4.91c.954 3.19 2.054 4.786 3.3 4.786 1.485 0 3.19-2.034 5.115-6.1zM9.544 19.34c-1.07 3.553-2.19 5.33-3.362 5.33-1.33 0-2.152-1.325-2.468-3.975L1.87 9.87C1.554 7.218 2.228 5.892 3.89 5.892c1.47 0 3.25 1.156 5.34 3.47l.314 8.98z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Swiper JS Init -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic'
+        });
+
+        // Initialize Swiper
+        var swiper = new Swiper(".cinematicSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            loop: true,
+            effect: "fade",
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+    </script>
+</body>
+</html>
